@@ -1,12 +1,36 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync, accessSync, constants } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const DB_PATH = resolve(process.env.DB_PATH || './data/gesundheit.db');
-mkdirSync(dirname(DB_PATH), { recursive: true });
+export const DB_PATH = resolve(process.env.DB_PATH || './data/gesundheit.db');
 
-export const db = new DatabaseSync(DB_PATH);
-db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+/**
+ * Datenbank öffnen – fehlen Ordner oder Datei, werden sie angelegt (Tabellen entstehen weiter unten per
+ * CREATE TABLE IF NOT EXISTS). Ist der Ordner nicht beschreibbar, bricht der Start mit einer klaren Meldung ab.
+ */
+function openDatabase(path) {
+  const dir = dirname(path);
+  const isNew = !existsSync(path);
+  try {
+    mkdirSync(dir, { recursive: true });
+    accessSync(dir, constants.W_OK);
+  } catch (e) {
+    console.error(`FEHLER: Der Datenordner ${dir} lässt sich nicht anlegen oder ist nicht beschreibbar (${e.code || e.message}).`
+      + '\nBitte Schreibrechte prüfen oder mit DB_PATH einen anderen Speicherort wählen.');
+    process.exit(1);
+  }
+  try {
+    const database = new DatabaseSync(path);
+    if (isNew) console.log(`Keine Datenbank gefunden – neue Datenbank angelegt: ${path}`);
+    return database;
+  } catch (e) {
+    console.error(`FEHLER: Die Datenbank ${path} lässt sich nicht öffnen (${e.message}).`);
+    process.exit(1);
+  }
+}
+
+export const db = openDatabase(DB_PATH);
+db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS doctor_visits (
