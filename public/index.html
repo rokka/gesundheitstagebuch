@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gesundheitstagebuch</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28">
+        <span>Gesundheits&shy;tagebuch</span>
+      </div>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+    <main>
+      <header class="topbar">
+        <h1 id="title">Übersicht</h1>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog" id="dialog-form" novalidate>
+      <header class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="icon-btn" data-close aria-label="Schließen">✕</button>
+      </header>
+      <div class="dialog-body" id="dialog-body"></div>
+      <p class="form-error" id="dialog-error" role="alert"></p>
+      <footer class="dialog-foot">
+        <button type="button" class="btn danger ghost" id="dialog-delete" hidden>Löschen</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Abbrechen</button>
+        <button type="submit" class="btn primary" id="dialog-save">Speichern</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <img src="icon.svg" alt="" width="48" height="48">
+      <h1>Gesundheitstagebuch</h1>
+      <label class="field">
+        <span>Passwort</span>
+        <input type="password" name="password" autocomplete="current-password" required autofocus>
+      </label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn primary block" type="submit">Anmelden</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

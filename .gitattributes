@@ -1,0 +1,3 @@
+# Einheitliche LF-Zeilenenden (die App läuft im Linux-Container)
+* text=auto eol=lf
+*.png binary

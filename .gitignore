@@ -1,0 +1,19 @@
+# Abhängigkeiten
+node_modules/
+
+# Persönliche Daten: Datenbank, Sicherungen, Exporte – niemals einchecken
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+gesundheitstagebuch-*.json
+
+# Zugangsdaten / Passwörter
+.env
+.env.*
+!.env.example
+
+# Lokale Claude-Einstellungen
+.claude/settings.local.json

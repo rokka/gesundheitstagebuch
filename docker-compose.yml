@@ -1,0 +1,13 @@
+services:
+  gesundheitstagebuch:
+    build: .
+    container_name: gesundheitstagebuch
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?APP_PASSWORD in .env setzen}
+      ZEPP_SYNC_INTERVAL_HOURS: ${ZEPP_SYNC_INTERVAL_HOURS:-6}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./data:/data
