@@ -23,6 +23,8 @@ docker compose up -d --build
 ```
 
 Die App läuft dann auf `http://<server>:4000`. Alle Daten liegen in `./data/gesundheit.db` – diesen Ordner sichern.
+Fehlen Ordner oder Datenbank (z. B. nach frischem Klonen), legt die App beides beim Start automatisch an; das Startskript
+des Containers gibt den Ordner dem App-Benutzer `node`, auch wenn Docker ihn als root angelegt hat.
 
 ### Zugriff vom Smartphone
 

@@ -546,10 +546,27 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Nicht gefunden' }))
 // ---------- Frontend ----------
 app.use(express.static(join(__dirname, '..', 'public'), { index: 'index.html', maxAge: 0 }));
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Gesundheitstagebuch läuft auf http://localhost:${PORT}`);
   if (!APP_PASSWORD) console.warn('WARNUNG: APP_PASSWORD ist nicht gesetzt – die App ist ohne Anmeldung erreichbar.');
 });
+
+// Sauber beenden (docker stop, Strg+C): keine neuen Anfragen mehr, Datenbank schließen (schreibt das WAL zurück)
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`${signal} empfangen – beende …`);
+  const done = () => {
+    try { db.close(); } catch { /* bereits geschlossen */ }
+    process.exit(0);
+  };
+  server.close(done);
+  server.closeAllConnections?.();
+  setTimeout(done, 5000).unref(); // spätestens nach 5 s
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 // ---------- Automatischer Abgleich (Zepp + Strong) ----------
 if (SYNC_INTERVAL_H > 0) {
